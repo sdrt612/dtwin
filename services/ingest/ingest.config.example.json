@@ -1,0 +1,98 @@
+{
+  "_说明": "采集网关配置示例。复制后按现场实际情况修改 drivers 与 mappings。",
+  "_文档": "services/ingest/README.md",
+
+  "source": "ingest:gateway-01",
+
+  "intervalMs": 1000,
+  "readTimeoutMs": 800,
+
+  "throttle": {
+    "minIntervalMs": 300,
+    "deadband": 0.01
+  },
+
+  "reconnect": {
+    "baseMs": 1000,
+    "maxMs": 30000
+  },
+
+  "drivers": {
+    "mock-01": {
+      "_说明": "内置 mock 驱动，无需真实现场设备即可跑通全链路",
+      "type": "mock",
+      "config": {
+        "points": ["temperature", "humidity"],
+        "readDelayMs": 5,
+        "failEvery": 0
+      }
+    }
+
+    "_modbus-tcp-01": {
+      "_说明": "Modbus TCP 驱动（待实现，接口已就绪）",
+      "type": "modbus-tcp",
+      "config": {
+        "host": "192.168.1.10",
+        "port": 502,
+        "unitId": 1,
+        "timeoutMs": 800
+      }
+    },
+
+    "_opcua-01": {
+      "_说明": "OPC UA 驱动（待实现）",
+      "type": "opcua",
+      "config": {
+        "endpoint": "opc.tcp://192.168.1.20:4840",
+        "username": "",
+        "password": ""
+      }
+    },
+
+    "_mqtt-01": {
+      "_说明": "MQTT 驱动（待实现）",
+      "type": "mqtt",
+      "config": {
+        "broker": "mqtt://192.168.1.30:1883",
+        "topics": ["机房/温湿度/#"]
+      }
+    },
+
+    "_http-01": {
+      "_说明": "HTTP 轮询驱动（待实现，适合已有 REST 接口的设备）",
+      "type": "http",
+      "config": {
+        "baseUrl": "http://192.168.1.40/api",
+        "headers": {}
+      }
+    }
+  },
+
+  "mappings": [
+    {
+      "_说明": "现场点表 → 孪生设备字段。deviceId 必须是 manifest 里的设备 id。",
+      "deviceId": "th_01",
+      "driver": "mock-01",
+      "points": {
+        "temperature": {
+          "point": "temperature",
+          "scale": 1,
+          "offset": 0,
+          "unit": "℃",
+          "range": [-40, 85]
+        },
+        "humidity": {
+          "point": "humidity",
+          "scale": 1,
+          "offset": 0,
+          "unit": "%RH",
+          "range": [0, 100]
+        }
+      },
+      "actions": {
+        "_说明": "反向控制（可选）：逻辑服务下发 ingest.write 时写回现场",
+        "setAlarm": { "point": "40101" }
+      }
+    }
+  ]
+}

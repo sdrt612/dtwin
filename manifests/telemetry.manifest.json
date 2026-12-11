@@ -1,0 +1,29 @@
+{
+  "name": "遥测接入端到端验证（采集网关 → 逻辑服务 → 孪生设备）",
+  "version": "1.0.0",
+  "scene": {
+    "id": "power-room",
+    "url": "http://127.0.0.1:38901/power-room/v1/index.js",
+    "config": { "params": { "lighting": "normal" } }
+  },
+  "devices": [
+    {
+      "id": "th_01",
+      "slotId": "slot_cab_01",
+      "url": "http://127.0.0.1:38902/temp-humidity-sensor/v1/index.js",
+      "params": {}
+    },
+    {
+      "id": "cab_02",
+      "slotId": "slot_cab_02",
+      "url": "http://127.0.0.1:38902/hv-cabinet/v1/index.js",
+      "params": {}
+    }
+  ],
+  "interaction": {
+    "id": "pc-orbit",
+    "url": "http://127.0.0.1:38903/pc-orbit/v1/index.js",
+    "config": { "camera": { "position": [0, 2.2, 4.2], "target": [0, 1.0, 0] } }
+  },
+  "logic": { "url": "ws://127.0.0.1:38904/ws" }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "./manifest.schema.json",
+  "name": "10kV 配电室 MVP 最小闭环",
+  "version": "1.0.0",
+  "scene": {
+    "id": "power-room",
+    "url": "http://127.0.0.1:38901/power-room/v1/index.js",
+    "config": { "params": { "lighting": "normal" } }
+  },
+  "devices": [
+    {
+      "id": "cab_01",
+      "slotId": "slot_cab_01",
+      "url": "http://127.0.0.1:38902/hv-cabinet/v1/index.js",
+      "params": { "breakerClosed": true, "voltage": 10, "energized": true, "alarm": "normal" }
+    },
+    {
+      "id": "cab_02",
+      "slotId": "slot_cab_02",
+      "url": "http://127.0.0.1:38902/hv-cabinet/v1/index.js",
+      "params": { "breakerClosed": true, "voltage": 10, "energized": true, "alarm": "normal" }
+    }
+  ],
+  "connectors": [
+    {
+      "id": "bus_01",
+      "url": "http://127.0.0.1:38906/bus-flow/v1/index.js",
+      "from": "cab_01:bus_out",
+      "to": "cab_02:bus_in",
+      "params": { "energized": true, "flow": "forward", "alarm": "normal" }
+    }
+  ],
+  "interaction": {
+    "id": "pc-orbit",
+    "url": "http://127.0.0.1:38903/pc-orbit/v1/index.js",
+    "config": { "camera": { "position": [0, 3.4, 7.6], "target": [0, 1.1, 0] } }
+  },
+  "logic": {
+    "url": "ws://127.0.0.1:38904/ws"
+  }
+}

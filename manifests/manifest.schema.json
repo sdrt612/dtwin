@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Twin Assembly Manifest",
+  "description": "装配清单：声明本次运行要拉取的 scene / device / connector / interaction 插件与 logic 服务地址",
+  "type": "object",
+  "required": ["scene", "devices"],
+  "properties": {
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "scene": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "id": { "type": "string" },
+        "url": { "type": "string", "description": "场景插件 ESM URL（独立静态服务）" },
+        "config": { "type": "object" }
+      }
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "url"],
+        "properties": {
+          "id": { "type": "string", "description": "设备实例唯一 id" },
+          "slotId": { "type": "string", "description": "场景锚点 id（以 slot_ 开头）" },
+          "url": { "type": "string", "description": "设备插件 ESM URL（每设备独立 URL）" },
+          "params": { "type": "object", "description": "初始状态（对应 meta.capabilities.states）" },
+          "errorBoxSize": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "故障隔离占位盒尺寸 [w,h,d]"
+          }
+        }
+      }
+    },
+    "connectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "url"],
+        "properties": {
+          "id": { "type": "string" },
+          "url": { "type": "string" },
+          "from": { "type": "string", "description": "deviceId:socketId" },
+          "to": { "type": "string", "description": "deviceId:socketId" },
+          "params": { "type": "object" }
+        }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "id": { "type": "string" },
+        "url": { "type": "string" },
+        "config": {
+          "type": "object",
+          "properties": {
+            "camera": {
+              "type": "object",
+              "properties": {
+                "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "target": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "logic": {
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "description": "逻辑微服务 WebSocket 地址" }
+      }
+    }
+  }
+}

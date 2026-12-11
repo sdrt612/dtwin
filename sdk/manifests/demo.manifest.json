@@ -1,0 +1,37 @@
+{
+  "name": "示例装配（脚手架生成的四个插件）",
+  "version": "1.0.0",
+  "scene": {
+    "id": "my-room",
+    "url": "http://127.0.0.1:38901/my-room/v1/index.js",
+    "config": { "params": { "lighting": "normal" } }
+  },
+  "devices": [
+    {
+      "id": "cab_01",
+      "slotId": "slot_cab_01",
+      "url": "http://127.0.0.1:38902/my-cabinet/v1/index.js",
+      "params": {}
+    },
+    {
+      "id": "cab_02",
+      "slotId": "slot_cab_02",
+      "url": "http://127.0.0.1:38902/my-cabinet/v1/index.js",
+      "params": {}
+    }
+  ],
+  "connectors": [
+    {
+      "id": "bus_01",
+      "url": "http://127.0.0.1:38906/my-flow/v1/index.js",
+      "from": "cab_01:bus_out",
+      "to": "cab_02:bus_in",
+      "params": { "energized": true, "flow": "forward", "alarm": "normal" }
+    }
+  ],
+  "interaction": {
+    "id": "my-input",
+    "url": "http://127.0.0.1:38903/my-input/v1/index.js",
+    "config": { "camera": { "position": [0, 3.4, 7.6], "target": [0, 1.1, 0] } }
+  }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twin Assembler — 3D 可视化装配台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Cpath d='M6 22h8v-8H6zM18 22h8V10h-8z' fill='none' stroke='%2358a6ff' stroke-width='2'/%3E%3Cpath d='M14 18h4' stroke='%233fb950' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assembler.css" />
+
+  <!-- 复用内核的 three 与 SDK（装配台与运行时同一套依赖） -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/kernel/vendor/three/build/three.module.js",
+      "three/addons/": "/kernel/vendor/three/addons/",
+      "@twin/sdk": "/sdk/src/index.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="tb-brand">
+        <span class="tb-dot"></span>
+        <b>Twin Assembler</b>
+        <span class="tb-mode">3D 可视化装配台</span>
+      </div>
+      <div id="tb-status" class="tb-status">初始化…</div>
+      <div class="tb-actions">
+        <button id="btn-scene" class="tb-btn">换场景</button>
+        <button id="btn-sockets" class="tb-btn">显示端口</button>
+        <button id="btn-fit" class="tb-btn">适应视图</button>
+        <button id="btn-clear" class="tb-btn">清空</button>
+        <button id="btn-export" class="tb-btn tb-btn--primary">导出 manifest.json</button>
+        <button id="btn-run" class="tb-btn tb-btn--run" title="在运行时验证这份 manifest">▶ 验证运行</button>
+      </div>
+    </header>
+
+    <!-- 左：资产目录 -->
+    <aside id="assets">
+      <div class="panel__title">场景</div>
+      <div id="scene-list" class="asset-list"></div>
+      <div class="panel__title">设备资产</div>
+      <div id="device-list" class="asset-list"></div>
+      <div class="panel__title">连线资产</div>
+      <div id="connector-list" class="asset-list"></div>
+      <div class="panel__hint">
+        拖入 3D 视图，移近场景锚点自动<b>磁吸</b>对齐坐标与朝向。<br />
+        拖设备端口到另一设备端口可建立连线。
+      </div>
+    </aside>
+
+    <!-- 中：3D 视图 -->
+    <main id="stage-wrap">
+      <div id="stage"></div>
+      <div id="stage-hint">拖资产入场 · 滚轮缩放 · 右键拖动平移 · 拖端口连线 · 选中后 Delete 移除</div>
+      <div id="snap-tip" hidden></div>
+    </main>
+
+    <!-- 右：属性与清单 -->
+    <aside id="inspector">
+      <div class="panel__title">选中对象</div>
+      <div id="insp-body" class="insp__body">
+        <div class="insp__empty">在 3D 视图或下方列表中选中一个设备</div>
+      </div>
+      <div class="panel__title">装配清单（manifest）</div>
+      <div id="manifest-view" class="manifest"></div>
+      <div class="panel__title">连线</div>
+      <div id="conn-list" class="conn-list"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="./assembler.js"></script>
+</body>
+</html>

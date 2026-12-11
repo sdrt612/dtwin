@@ -1,0 +1,7 @@
+{
+  "name": "three",
+  "version": "0.170.0",
+  "private": true,
+  "type": "module",
+  "description": "Vendored three.js build shared by all plugins via Import Maps. Do NOT edit."
+}

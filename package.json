@@ -1,0 +1,32 @@
+{
+  "name": "twin-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "纯 Three.js 3D 组态化数字孪生 MVP（微内核 + 微服务插件架构 v2.0 第一阶段最小闭环）",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "deploy": "node tools/dev.mjs --port-base=1200",
+    "dev:device": "node tools/dev.mjs --only=kernel,device",
+    "dev:scene": "node tools/dev.mjs --only=kernel,scene",
+    "dev:interaction": "node tools/dev.mjs --only=kernel,interaction",
+    "dev:no-logic": "node tools/dev.mjs --down=logic",
+    "dev:device-down": "node tools/dev.mjs --down=device",
+    "dev:device-poison": "node tools/dev.mjs --poison=device",
+    "new:device": "node tools/new-device.mjs",
+    "test:logic": "node tools/test-logic.mjs",
+    "test:drill": "node tools/test-drill.mjs",
+    "test:e2e": "node tools/e2e.mjs",
+    "test:flow": "node tools/test-flow-engine.mjs",
+    "new:scene": "node tools/new-scene.mjs",
+    "check:scene": "node tools/check-scene.mjs",
+    "test:ingest": "node tools/test-ingest.mjs",
+    "test:telemetry": "node tools/test-telemetry-e2e.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}

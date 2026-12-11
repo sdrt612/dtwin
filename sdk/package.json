@@ -1,0 +1,27 @@
+{
+  "name": "twin-plugin-sdk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D 组态数字孪生插件开发 SDK —— 零 npm 依赖，拷到任何电脑即可开发四类插件",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node start.mjs",
+    "new": "node tools/new-plugin.mjs",
+    "new:scene": "node tools/new-plugin.mjs scene",
+    "new:device": "node tools/new-plugin.mjs device",
+    "new:connector": "node tools/new-plugin.mjs connector",
+    "new:interaction": "node tools/new-plugin.mjs interaction",
+    "check": "node tools/check.mjs"
+  },
+  "keywords": [
+    "digital-twin",
+    "3d",
+    "threejs",
+    "plugin",
+    "sdk"
+  ],
+  "license": "UNLICENSED"
+}

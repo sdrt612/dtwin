@@ -1,0 +1,360 @@
+{
+  "name": "默认联锁流程",
+  "version": "1.0.0",
+  "nodes": [
+    {
+      "id": "ev_breaker",
+      "type": "deviceEvent",
+      "label": "1 号柜断路器点击",
+      "position": [
+        60,
+        200
+      ],
+      "config": {
+        "deviceId": "cab_01",
+        "partId": "breaker_main",
+        "event": "click"
+      }
+    },
+    {
+      "id": "cond_closed",
+      "type": "condition",
+      "label": "当前是否合闸",
+      "position": [
+        330,
+        120
+      ],
+      "config": {
+        "deviceId": "cab_01",
+        "state": "breakerClosed",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "act_open",
+      "type": "deviceAction",
+      "label": "1 号柜分闸",
+      "position": [
+        600,
+        60
+      ],
+      "config": {
+        "deviceId": "cab_01",
+        "action": "setBreaker",
+        "params": {
+          "closed": false
+        }
+      }
+    },
+    {
+      "id": "act_deenergize",
+      "type": "deviceAction",
+      "label": "1 号柜失电",
+      "position": [
+        600,
+        160
+      ],
+      "config": {
+        "deviceId": "cab_01",
+        "action": "setEnergized",
+        "params": {
+          "energized": false
+        }
+      }
+    },
+    {
+      "id": "act_cab2",
+      "type": "deviceAction",
+      "label": "2 号柜失电",
+      "position": [
+        600,
+        260
+      ],
+      "config": {
+        "deviceId": "cab_02",
+        "action": "setEnergized",
+        "params": {
+          "energized": false
+        }
+      }
+    },
+    {
+      "id": "act_bus",
+      "type": "connectorAction",
+      "label": "母线停流",
+      "position": [
+        600,
+        360
+      ],
+      "config": {
+        "connectorId": "bus_01",
+        "action": "setFlow",
+        "params": {
+          "energized": false,
+          "flow": "stop",
+          "alarm": "fault"
+        }
+      }
+    },
+    {
+      "id": "act_scene",
+      "type": "sceneAction",
+      "label": "切应急照明",
+      "position": [
+        600,
+        460
+      ],
+      "config": {
+        "sceneId": "power-room",
+        "action": "setLighting",
+        "params": {
+          "mode": "emergency"
+        }
+      }
+    },
+    {
+      "id": "act_alarm",
+      "type": "deviceAction",
+      "label": "1 号柜故障告警",
+      "position": [
+        600,
+        560
+      ],
+      "config": {
+        "deviceId": "cab_01",
+        "action": "setAlarm",
+        "params": {
+          "level": "fault"
+        }
+      }
+    },
+    {
+      "id": "act_cab2_alarm",
+      "type": "deviceAction",
+      "label": "2 号柜故障告警",
+      "position": [
+        600,
+        660
+      ],
+      "config": {
+        "deviceId": "cab_02",
+        "action": "setAlarm",
+        "params": {
+          "level": "fault"
+        }
+      }
+    },
+    {
+      "id": "cond_open",
+      "type": "condition",
+      "label": "当前是否分闸",
+      "position": [
+        330,
+        300
+      ],
+      "config": {
+        "deviceId": "cab_01",
+        "state": "breakerClosed",
+        "op": "eq",
+        "value": false
+      }
+    },
+    {
+      "id": "act_close",
+      "type": "deviceAction",
+      "label": "1 号柜合闸",
+      "position": [
+        900,
+        300
+      ],
+      "config": {
+        "deviceId": "cab_01",
+        "action": "setBreaker",
+        "params": {
+          "closed": true
+        }
+      }
+    },
+    {
+      "id": "act_energize",
+      "type": "deviceAction",
+      "label": "1 号柜带电",
+      "position": [
+        900,
+        400
+      ],
+      "config": {
+        "deviceId": "cab_01",
+        "action": "setEnergized",
+        "params": {
+          "energized": true
+        }
+      }
+    },
+    {
+      "id": "act_cab2_on",
+      "type": "deviceAction",
+      "label": "2 号柜带电",
+      "position": [
+        900,
+        500
+      ],
+      "config": {
+        "deviceId": "cab_02",
+        "action": "setEnergized",
+        "params": {
+          "energized": true
+        }
+      }
+    },
+    {
+      "id": "act_bus_on",
+      "type": "connectorAction",
+      "label": "母线送电",
+      "position": [
+        900,
+        600
+      ],
+      "config": {
+        "connectorId": "bus_01",
+        "action": "setFlow",
+        "params": {
+          "energized": true,
+          "flow": "forward",
+          "alarm": "normal"
+        }
+      }
+    },
+    {
+      "id": "act_scene_on",
+      "type": "sceneAction",
+      "label": "恢复常态照明",
+      "position": [
+        900,
+        700
+      ],
+      "config": {
+        "sceneId": "power-room",
+        "action": "setLighting",
+        "params": {
+          "mode": "normal"
+        }
+      }
+    },
+    {
+      "id": "act_alarm_off",
+      "type": "deviceAction",
+      "label": "1 号柜告警复位",
+      "position": [
+        900,
+        800
+      ],
+      "config": {
+        "deviceId": "cab_01",
+        "action": "setAlarm",
+        "params": {
+          "level": "normal"
+        }
+      }
+    },
+    {
+      "id": "act_cab2_alarm_off",
+      "type": "deviceAction",
+      "label": "2 号柜告警复位",
+      "position": [
+        900,
+        900
+      ],
+      "config": {
+        "deviceId": "cab_02",
+        "action": "setAlarm",
+        "params": {
+          "level": "normal"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "ev_breaker:out",
+      "to": "cond_closed:in"
+    },
+    {
+      "id": "e2",
+      "from": "cond_closed:true",
+      "to": "act_open:in"
+    },
+    {
+      "id": "e3",
+      "from": "act_open:done",
+      "to": "act_deenergize:in"
+    },
+    {
+      "id": "e4",
+      "from": "act_deenergize:done",
+      "to": "act_cab2:in"
+    },
+    {
+      "id": "e5",
+      "from": "act_cab2:done",
+      "to": "act_bus:in"
+    },
+    {
+      "id": "e6",
+      "from": "act_bus:done",
+      "to": "act_scene:in"
+    },
+    {
+      "id": "e7",
+      "from": "act_scene:done",
+      "to": "act_alarm:in"
+    },
+    {
+      "id": "e8",
+      "from": "act_alarm:done",
+      "to": "act_cab2_alarm:in"
+    },
+    {
+      "id": "e9",
+      "from": "cond_closed:false",
+      "to": "cond_open:in"
+    },
+    {
+      "id": "e10",
+      "from": "cond_open:true",
+      "to": "act_close:in"
+    },
+    {
+      "id": "e11",
+      "from": "act_close:done",
+      "to": "act_energize:in"
+    },
+    {
+      "id": "e12",
+      "from": "act_energize:done",
+      "to": "act_cab2_on:in"
+    },
+    {
+      "id": "e13",
+      "from": "act_cab2_on:done",
+      "to": "act_bus_on:in"
+    },
+    {
+      "id": "e14",
+      "from": "act_bus_on:done",
+      "to": "act_scene_on:in"
+    },
+    {
+      "id": "e15",
+      "from": "act_scene_on:done",
+      "to": "act_alarm_off:in"
+    },
+    {
+      "id": "e16",
+      "from": "act_alarm_off:done",
+      "to": "act_cab2_alarm_off:in"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twin Kernel — 3D 组态数字孪生微内核底座</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Cpath d='M16 5l9 5v12l-9 5-9-5V10z' fill='none' stroke='%2358a6ff' stroke-width='2.2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/styles.css" />
+
+  <!--
+    唯一 THREE 实例 + 依赖白名单。
+    所有前端插件打包时必须将 three 及白名单依赖设为 external，
+    由本页 Import Maps 统一提供，插件内禁止再打包一份 three。
+  -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/addons/",
+      "@twin/sdk": "./sdk/src/index.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage"></div>
+
+    <!-- 顶部状态栏 -->
+    <header id="topbar">
+      <div class="topbar__brand">
+        <span class="topbar__dot"></span>
+        <b>Twin Kernel</b>
+        <span id="topbar-mode" class="topbar__mode">runtime</span>
+      </div>
+      <div id="topbar-status" class="topbar__status">初始化…</div>
+      <div class="topbar__stats" id="topbar-stats"></div>
+      <div class="topbar__actions">
+        <button id="btn-gateway" class="tb-btn" title="断开 / 重连逻辑服务，验证 instant 快照同步">断开逻辑</button>
+        <button id="btn-panel" class="tb-btn">面板</button>
+      </div>
+    </header>
+
+    <!-- 运行时调试面板 -->
+    <aside id="sidepanel" class="sidepanel">
+      <div class="sidepanel__tabs">
+        <button class="sp-tab is-active" data-tab="log">事件</button>
+        <button class="sp-tab" data-tab="devices">设备</button>
+        <button class="sp-tab" data-tab="info">渲染</button>
+        <button class="sp-tab" data-tab="help">验收</button>
+      </div>
+      <div class="sidepanel__body">
+        <div class="sp-pane is-active" data-pane="log" id="pane-log"></div>
+        <div class="sp-pane" data-pane="devices" id="pane-devices"></div>
+        <div class="sp-pane" data-pane="info" id="pane-info"></div>
+        <div class="sp-pane" data-pane="help" id="pane-help">
+          <div class="help">
+            <h4>调试参数</h4>
+            <code>?manifest=../manifests/mvp.manifest.json</code>
+            <code>?debug=device&amp;url=../../plugins/device/hv-cabinet/v1/index.js</code>
+            <code>?debug=scene&amp;url=../../plugins/scene/power-room/v1/index.js</code>
+            <h4>热替换 / 故障注入</h4>
+            <code>?swap=cab_01:../../plugins/device/hv-cabinet/v2/index.js</code>
+            <code>?down=device</code>（模拟设备服务 404）
+            <h4>七项验收对应入口</h4>
+            <ol>
+              <li>单插件独立开发 → Sandbox device 模式</li>
+              <li>性能与显存体检 → Sandbox 内 Quality Gate</li>
+              <li>跨场景无缝复用 → <code>?manifest=...mvp.manifest.json</code> 与 <code>...lab.manifest.json</code></li>
+              <li>版本热升级 → <code>?swap=</code> 或面板按钮</li>
+              <li>故障隔离 → <code>?down=device</code> 或 <code>?poison=device</code></li>
+              <li>逻辑热切换与重连 → 顶部「断开逻辑」按钮</li>
+              <li>无限画布闭环 → 第三阶段（本 MVP 未含）</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sandbox 侧栏（仅 debug 模式显示） -->
+    <aside id="sandbox-panel" class="sandbox-panel" hidden></aside>
+    <div id="sandbox-status" class="sandbox-status" hidden></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
