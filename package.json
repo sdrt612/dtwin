@@ -1,6 +1,6 @@
 {
   "name": "twin-mvp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "纯 Three.js 3D 组态化数字孪生 MVP（微内核 + 微服务插件架构 v2.0 第一阶段最小闭环）",

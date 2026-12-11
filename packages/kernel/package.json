@@ -1,6 +1,6 @@
 {
   "name": "@twin/kernel",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "微内核底座（唯一渲染主循环 + 装配 + 沙箱 + Quality Gate）"
